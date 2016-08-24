@@ -151,25 +151,25 @@
           <c>See <xref target="supported_algs" /></c>
           <c>No</c>
 
-          <c>kasval</c>
+          <c>kasVal</c>
 	  <c>The SP800-56 KAS validation number or implemented in "same" implementation</c>
           <c>value</c>
           <c>same or value</c>
           <c>Yes</c>
 
-          <c>drbgval</c>
+          <c>drbgVal</c>
 	  <c>The SP800-56 DRBG validation number or implemented in "same" implementation</c>
           <c>value</c>
           <c>same or value</c>
           <c>Yes</c>
 
-          <c>cmacval</c>
+          <c>cmacVal</c>
 	  <c>The CMAC validation number or implemented in "same" implementation</c>
           <c>value</c>
           <c>same or value</c>
           <c>Yes</c>
 
-          <c>hmacval</c>
+          <c>hmacVal</c>
 	  <c>The HMAC validation number or implemented in "same" implementation</c>
           <c>value</c>
           <c>same or value</c>
@@ -187,13 +187,13 @@
 	  <c>8, 16, 24, 32</c>
 	  <c>Yes</c>
 
-	  <c>L</c>
+	  <c>l</c>
 	  <c>Length in bits of Ko keying material, 2 lengths evenly divisible by h, and if supported 2 that are not</c>
 	  <c>array</c>
 	  <c>0-65536</c>
 	  <c>No</c>
 
-	  <c>SP</c>
+	  <c>sp</c>
 	  <c>List the SPs used to generate K</c>
 	  <c>array</c>
 	  <c>SP800-56A, SP800-56B, SP800-90A, N/A</c>
@@ -254,11 +254,11 @@
           <ttcol align="left">Description</ttcol>
           <ttcol align="left">JSON type</ttcol>
 
-	  <c>acv_version</c>
+	  <c>acvVersion</c>
 	  <c>Protocol version identifier</c>
           <c>value</c>
 
-	  <c>vs_id</c>
+	  <c>vsId</c>
 	  <c>Unique numeric identifier for the vector set</c>
           <c>value</c>
 
@@ -266,13 +266,13 @@
 	  <c>See <xref target="supported_algs" /></c>
           <c>value</c>
 
-	  <c>test_groups</c>
+	  <c>testGroups</c>
 	  <c>Array of test group JSON objects, which are defined in <xref target="tgjs" /></c>
           <c>array</c>
 	</texttable>
 
 	<section title="Test Groups JSON Schema" anchor="tgjs">
-	    <t>The test_groups element at the top level in the test vector JSON object is an array of test
+	    <t>The testGroups element at the top level in the test vector JSON object is an array of test
 		groups.  Test vectors are grouped into similar test cases to reduce the amount of data transmitted
 	        in the vector set.  For instance, all test vectors that use the same key size would be grouped
 	        together.  The Test Group JSON object contains meta data that applies to all test vectors within
@@ -323,17 +323,17 @@
 		<ttcol align="left">JSON type</ttcol>
 		<ttcol align="left">Optional</ttcol>
 
-		<c>tc_id</c>
+		<c>tcId</c>
 		<c>Unique numeric identifier for the test case</c>
 		<c>value</c>
 		<c>No</c>
 
-		<c>L</c>
+		<c>l</c>
 		<c>Length of Ko keying material</c>
 		<c>array</c>
 		<c>No</c>
 
-		<c>KI</c>
+		<c>ki</c>
 		<c>Key derivation key</c>
 		<c>value</c>
 		<c>No</c>
@@ -350,15 +350,15 @@
           <ttcol align="left">Description</ttcol>
           <ttcol align="left">JSON type</ttcol>
 
-	  <c>acv_version</c>
+	  <c>acvVersion</c>
 	  <c>Protocol version identifier</c>
           <c>value</c>
 
-	  <c>vs_id</c>
+	  <c>vsId</c>
 	  <c>Unique numeric identifier for the vector set</c>
           <c>value</c>
 
-	  <c>test_results</c>
+	  <c>testResults</c>
 	  <c>Array of JSON objects that represent each test vector result, as defined by the tables below</c>
           <c>array</c>
 	</texttable>
@@ -376,7 +376,7 @@
 	  <c>Fixed input data string</c>
 	  <c>value</c>
 
-	  <c>KO</c>
+	  <c>ko</c>
 	  <c>The derived keying material output</c>
 	  <c>value</c>
 
@@ -430,14 +430,14 @@
 
             {
                 "algorithm": "counterMode",
-                "kasval": "123456",
-                "drbgval": "123456",
-                "hmacval": "123456",
-                "cmacval": "123456",
+                "kasVal": "123456",
+                "drbgVal": "123456",
+                "hmacVal": "123456",
+                "cmacVal": "123456",
 		"methods" : ["CMAC-AES-128", "CMAC-AES-192", "CMAC-AES-256" ],
 		"r" : "8",
 		"L" : ["0", "256"],
-		"SP" : "SP800-90A",
+		"sp" : "SP800-90A",
 		"order" : "before",
 
             }
@@ -449,19 +449,19 @@
       <figure>
         <artwork><![CDATA[
                 {
-                  "acv_version": "0.2",
-                  "vs_id": 1564,
+                  "acvVersion": "0.2",
+                  "vsId": 1564,
                   "algorithm": "counterMode",
-                  "test_groups": [
+                  "testGroups": [
                     {
                       "method": "CMAC-AES-128",
 		      "ctrLocation" : "before",
 		      "rLen" : 8,
                       "tests": [
                         {
-                          "tc_id": 2170,
-			  "L" : "128",
-			  "KI" : "dff1e50ac0b69dc40f1051d46c2b069c",
+                          "tcId": 2170,
+			  "l" : "128",
+			  "ki" : "dff1e50ac0b69dc40f1051d46c2b069c",
                         },
                       ]
                     },
@@ -475,14 +475,14 @@
       <figure>
         <artwork><![CDATA[
                 {
-                    "acv_version": "0.2",
-                    "vs_id": 1564,
-                    "test_results": [
+                    "acvVersion": "0.2",
+                    "vsId": 1564,
+                    "testResults": [
                         {
-                            "tc_id": 2170,
+                            "tcId": 2170,
 			    "fixedInputDataByteLen" : "60",
 			    "fixedInputData" : "c16e6e02c5a3dcc8d78b9ac1306877761310455b4e41469951d9e6c2245a064b33fd8c3b01203a7824485bf0a64060c4648b707d2607935699316ea5",
-			    "KO" : "8be8f0869b3c0ba97b71863d1b9f7813",
+			    "ko" : "8be8f0869b3c0ba97b71863d1b9f7813",
                         }
                     ]
                 }
