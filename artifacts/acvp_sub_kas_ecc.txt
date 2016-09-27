@@ -75,14 +75,14 @@ Table of Contents
    3.  Test Vectors  . . . . . . . . . . . . . . . . . . . . . . . .   9
      3.1.  Test Groups JSON Schema . . . . . . . . . . . . . . . . .  10
      3.2.  Test Vectors JSON Schema  . . . . . . . . . . . . . . . .  11
-   4.  Test Vector Responses . . . . . . . . . . . . . . . . . . . .  13
+   4.  Test Vector Responses . . . . . . . . . . . . . . . . . . . .  14
    5.  Acknowledgements  . . . . . . . . . . . . . . . . . . . . . .  14
    6.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  14
    7.  Security Considerations . . . . . . . . . . . . . . . . . . .  14
    8.  Normative References  . . . . . . . . . . . . . . . . . . . .  14
-   Appendix A.  Example KAS ECC Capabilities JSON Object . . . . . .  14
+   Appendix A.  Example KAS ECC Capabilities JSON Object . . . . . .  15
    Appendix B.  Example Test Vectors JSON Object . . . . . . . . . .  15
-   Appendix C.  Example Test Results JSON Object . . . . . . . . . .  16
+   Appendix C.  Example Test Results JSON Object . . . . . . . . . .  17
    Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  17
 
 1.  Introduction
@@ -572,10 +572,10 @@ Internet-Draft                Sym Alg JSON                     June 2016
    |         |                          |                   |          |
    | curve   | EC curve used            | See Section 2.8   | No       |
    |         |                          |                   |          |
-   | parmSet | Parameter set value to   | EB, EC, ED, EE    | Yes      |
+   | parmSet | Parameter set value to   | EB, EC, ED, EE    | No       |
    |         | use                      |                   |          |
    |         |                          |                   |          |
-   | sha     | SHA values being used    | See Section 2.9   | Yes      |
+   | sha     | SHA values being used    | See Section 2.9   | No       |
    |         |                          |                   |          |
    | ccm     | CCM key size being used  | 128, 192, 256     | Yes      |
    |         |                          |                   |          |
@@ -587,6 +587,15 @@ Internet-Draft                Sym Alg JSON                     June 2016
    | cmac    | CMAC being used          | CMAC-AES128,      | Yes      |
    |         |                          | CMAC-AES192,      |          |
    |         |                          | CMAC-AES256       |          |
+   |         |                          |                   |          |
+   | keyConf | Key confirmation         | yes, no           | Yes      |
+   |         | supported                |                   |          |
+   |         |                          |                   |          |
+   | kcRole  | Key confirmation roles   | provider and/or   | Yes      |
+   |         | supported                | recepient         |          |
+   |         |                          |                   |          |
+   | kcType  | Key confirmation types   | unilaterl and/or  | Yes      |
+   |         | supported                | bilateral         |          |
    |         |                          |                   |          |
    | tests   | Array of individual test | array             | No       |
    |         | vector JSON objects,     |                   |          |
@@ -600,6 +609,15 @@ Internet-Draft                Sym Alg JSON                     June 2016
 
    Each test group contains an array of one or more test vectors.  Each
    test vector is a JSON object that represents a single test case to be
+
+
+
+
+Fussell                 Expires December 3, 2016               [Page 11]
+
+Internet-Draft                Sym Alg JSON                     June 2016
+
+
    processed by the ACVP client.  The following table describes the JSON
    elements for each KAS ECC test vector.
 
@@ -610,14 +628,6 @@ Internet-Draft                Sym Alg JSON                     June 2016
    | tcId          | Unique numeric identifier for  | value | No       |
    |               | the test case                  |       |          |
    |               |                                |       |          |
-
-
-
-Fussell                 Expires December 3, 2016               [Page 11]
-
-Internet-Draft                Sym Alg JSON                     June 2016
-
-
    | qsX           | The ECDSA static public key x  | value | Yes      |
    |               | coordinate                     |       |          |
    |               |                                |       |          |
@@ -656,6 +666,14 @@ Internet-Draft                Sym Alg JSON                     June 2016
    | qsIUTY        | The IUT ECDSA static public    | value | Yes      |
    |               | key y coordinate               |       |          |
    |               |                                |       |          |
+
+
+
+Fussell                 Expires December 3, 2016               [Page 12]
+
+Internet-Draft                Sym Alg JSON                     June 2016
+
+
    | nonceEphemIUT | nonceEphemIUT ONLY USED BY     | value | Yes      |
    |               | C(1,2) and C(0,2) schemes with |       |          |
    |               | KC. nonce to be used in the    |       |          |
@@ -666,14 +684,6 @@ Internet-Draft                Sym Alg JSON                     June 2016
    |               |                                |       |          |
    | qeIUTX        | The IUT ECDSA ephemeral public | value | Yes      |
    |               | key x coordinate               |       |          |
-
-
-
-Fussell                 Expires December 3, 2016               [Page 12]
-
-Internet-Draft                Sym Alg JSON                     June 2016
-
-
    |               |                                |       |          |
    | qeIUTY        | The IUT ECDSA ephemeral public | value | Yes      |
    |               | key y coordinate               |       |          |
@@ -712,6 +722,14 @@ Internet-Draft                Sym Alg JSON                     June 2016
    | result        | Pass Fail indicating if the    | value | Yes      |
    |               | IUT agrees with the Tag        |       |          |
    |               | generated by the CAVS.         |       |          |
+
+
+
+Fussell                 Expires December 3, 2016               [Page 13]
+
+Internet-Draft                Sym Alg JSON                     June 2016
+
+
    +---------------+--------------------------------+-------+----------+
 
                       Table 8: Test Case JSON Object
@@ -722,13 +740,6 @@ Internet-Draft                Sym Alg JSON                     June 2016
    send the resonse vectors back to the ACVP server.  The following
    table describes the JSON object that represents a vector set
    response.
-
-
-
-Fussell                 Expires December 3, 2016               [Page 13]
-
-Internet-Draft                Sym Alg JSON                     June 2016
-
 
    +-------------+--------------------------------------------+--------+
    | JSON Value  | Description                                | JSON   |
@@ -766,17 +777,6 @@ Internet-Draft                Sym Alg JSON                     June 2016
               DOI 10.17487/RFC2119, March 1997,
               <http://www.rfc-editor.org/info/rfc2119>.
 
-Appendix A.  Example KAS ECC Capabilities JSON Object
-
-   The following is a example JSON object advertising support for KAS
-   ECC.
-
-
-
-
-
-
-
 
 
 
@@ -786,11 +786,21 @@ Fussell                 Expires December 3, 2016               [Page 14]
 Internet-Draft                Sym Alg JSON                     June 2016
 
 
+Appendix A.  Example KAS ECC Capabilities JSON Object
+
+   The following is a example JSON object advertising support for KAS
+   ECC.
+
+
+
             {
                 "algorithm": "KAS ECC",
                 "prereqVals" : [{"algorithm" : "ECDSA", "valValue" : "123456"},
                                 {"algorithm" : "DRBG", "valValue" : "123456"},
-                                {"algorithm" : "SHA", "valValue" : "123456"}],
+                                {"algorithm" : "SHA", "valValue" : "123456"},
+                                {"algorithm" : "CCM", "valValue" : "123456"},
+                                {"algorithm" : "CMAC", "valValue" : "123456"},
+                                {"algorithm" : "HMAC", "valValue" : "123456"}],
                 "functions": ["keyPairGen", "dpGen"],
                 "scheme" : [{"Sec 5.7.1.2 ECCDH Component Test" :
                                  { "primitive" : "yes",
@@ -799,9 +809,11 @@ Internet-Draft                Sym Alg JSON                     June 2016
                              },
                              { "Full Unified" :
                                 { "withKDF" : "yes",
-                                  "role" : ["initiator"],
-                                  "kdf" : [concatenation],
-                                  "keyConf" : "no",
+                                  "role" : ["initiator", "responder"],
+                                  "kdf" : ["concatenation", "ASN1"],
+                                  "keyConf" : "yes",
+                                  "kcRole" : ["provider", "recepient"],
+                                  "kcType" : ["unilaterl", "bilateral"],
                                   "parmSetEB" :
                                       { "spCurve" : "P-224",
                                         "sha" : [224],
@@ -820,18 +832,6 @@ Appendix B.  Example Test Vectors JSON Object
 
    The following is a example JSON object for KAS ECC test vectors sent
    from the ACVP server to the crypto module.
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -861,7 +861,11 @@ Internet-Draft                Sym Alg JSON                     June 2016
                     },
                       "scheme": "Full Unified",
                       "parmSet" : "EB",
+                      "keyConf" : "yes",
+                      "kcRole" : "provider",
+                      "kcType" : "bilateral",
                       "sha" : "SHA-224",
+                      "ccm" : "AES-128",
                       "tests": [
                         {
                           "tcId": 2171,
@@ -884,10 +888,6 @@ Internet-Draft                Sym Alg JSON                     June 2016
                   ]
                 }
 
-Appendix C.  Example Test Results JSON Object
-
-   The following is a example JSON object for KAS ECC test results sent
-   from the crypto module to the ACVP server.
 
 
 
@@ -897,6 +897,11 @@ Fussell                 Expires December 3, 2016               [Page 16]
 
 Internet-Draft                Sym Alg JSON                     June 2016
 
+
+Appendix C.  Example Test Results JSON Object
+
+   The following is a example JSON object for KAS ECC test results sent
+   from the crypto module to the ACVP server.
 
                 {
                     "acvVersion": "0.2",
@@ -926,11 +931,6 @@ Author's Address
    USA
 
    Email: bfussell@cisco.com
-
-
-
-
-
 
 
 

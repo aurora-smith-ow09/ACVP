@@ -542,13 +542,13 @@
           <c>parmSet</c>
 	  <c>Parameter set value to use</c>
 	  <c>EB, EC, ED, EE</c>	
-          <c>Yes</c>
+          <c>No</c>
 	  <c/><c/><c/><c/>
 
           <c>sha</c>
 	  <c>SHA values being used</c>
 	  <c>See <xref target="supported_sha"/></c>	
-          <c>Yes</c>
+          <c>No</c>
 	  <c/><c/><c/><c/>
 
           <c>ccm</c>
@@ -566,6 +566,24 @@
           <c>cmac</c>
 	  <c>CMAC being used</c>
 	  <c>CMAC-AES128, CMAC-AES192, CMAC-AES256</c>	
+          <c>Yes</c>
+	  <c/><c/><c/><c/>
+
+          <c>keyConf</c>
+	  <c>Key confirmation supported</c>
+	  <c>yes, no</c>	
+          <c>Yes</c>
+	  <c/><c/><c/><c/>
+
+          <c>kcRole</c>
+	  <c>Key confirmation roles supported</c>
+	  <c>provider and/or recepient</c>	
+          <c>Yes</c>
+	  <c/><c/><c/><c/>
+
+          <c>kcType</c>
+	  <c>Key confirmation types supported</c>
+	  <c>unilaterl and/or bilateral</c>	
           <c>Yes</c>
 	  <c/><c/><c/><c/>
 
@@ -827,7 +845,10 @@
                 "algorithm": "KAS ECC",
                 "prereqVals" : [{"algorithm" : "ECDSA", "valValue" : "123456"},
                                 {"algorithm" : "DRBG", "valValue" : "123456"},
-                                {"algorithm" : "SHA", "valValue" : "123456"}],
+                                {"algorithm" : "SHA", "valValue" : "123456"},
+                                {"algorithm" : "CCM", "valValue" : "123456"},
+                                {"algorithm" : "CMAC", "valValue" : "123456"},
+                                {"algorithm" : "HMAC", "valValue" : "123456"}],
                 "functions": ["keyPairGen", "dpGen"],
 		"scheme" : [{"Sec 5.7.1.2 ECCDH Component Test" : 
 			         { "primitive" : "yes",
@@ -836,9 +857,11 @@
                              },
 		             { "Full Unified" : 
 			        { "withKDF" : "yes",
-			          "role" : ["initiator"],
-				  "kdf" : [concatenation],
-				  "keyConf" : "no",
+			          "role" : ["initiator", "responder"],
+				  "kdf" : ["concatenation", "ASN1"],
+				  "keyConf" : "yes",
+				  "kcRole" : ["provider", "recepient"],
+				  "kcType" : ["unilaterl", "bilateral"],
 				  "parmSetEB" :
 				      { "spCurve" : "P-224",
 				        "sha" : [224],
@@ -878,7 +901,11 @@
                     },
                       "scheme": "Full Unified",
 		      "parmSet" : "EB",
+		      "keyConf" : "yes",
+		      "kcRole" : "provider",
+		      "kcType" : "bilateral",
 		      "sha" : "SHA-224",
+		      "ccm" : "AES-128",
                       "tests": [
                         {
                           "tcId": 2171,
