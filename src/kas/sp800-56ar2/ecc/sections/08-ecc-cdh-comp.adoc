@@ -36,7 +36,7 @@ The following is a example JSON object advertising support for KAS ECC CDH-Compo
 		"valValue": "123456"
 	}],
 	"function": ["keyPairGen", "dpGen"],
-	"curve": ["p-192", "k-163", "b-163"]
+	"curve": ["p-224", "k-233", "b-233"]
 }
 ----
 
